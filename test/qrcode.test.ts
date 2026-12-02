@@ -66,7 +66,7 @@ test('内容超出支持上限时报错', () => {
   try {
     assert.throws(
       () => writeQrCodePng('x'.repeat(2000), path.join(dir, 'big.png')),
-      /超出当前实现支持的长度上限/
+      /二维码内容过长|超出当前实现支持的长度上限/
     );
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });

@@ -57,6 +57,17 @@ export interface PreviewResult {
 }
 
 /**
+ * 构造 dry-run 二维码的承载文本。
+ *
+ * 纯 ASCII，长度固定可控，避免中文提交说明被百分号编码后撑爆容量。
+ * 这是本地 mock 地址，不含 appid、令牌或任何真实链接。
+ */
+export function buildPreviewPayload(version: string): string {
+  const safeVersion = /^[0-9A-Za-z.+-]{1,32}$/.test(version) ? version : '0.0.0';
+  return 'https://example.com/miniprogram/preview?version=' + safeVersion;
+}
+
+/**
  * 生成体验版二维码。
  * 真实模式：调用 miniprogram-ci 的 preview 接口（需要 appid 与私钥）。
  * dry-run 模式：使用自包含的二维码生成器产出本地 mock 体验版地址的 PNG。
@@ -95,12 +106,10 @@ export async function generatePreviewQrCode(options: PreviewOptions): Promise<Pr
     return { mode: 'real', path: target, bytes: stat.size, version, versionDesc };
   }
 
-  const payload =
-    'https://example.com/miniprogram/preview?version=' +
-    encodeURIComponent(version) +
-    '&desc=' +
-    encodeURIComponent(versionDesc);
-  const info = writeQrCodePng(payload, target, { scale: 10, quietZone: 4, ecLevel: 'M' });
+  // dry-run 的二维码承载一段稳定的体验版地址，只含版本号，纯 ASCII，
+  // 保证编码器恒定能容纳；版本描述留在标准输出的日志里，不塞进二维码。
+  const payload = buildPreviewPayload(version);
+  const info = writeQrCodePng(payload, target, { scale: 10, quietZone: 4 });
   return {
     mode: 'dry-run',
     path: target,

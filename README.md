@@ -17,6 +17,7 @@
 | `scripts/lib/qrcode.ts` | 自包含的二维码 PNG 生成器（ISO/IEC 18004） |
 | `scripts/lib/miniprogram-ci.ts` | miniprogram-ci 封装，真实模式与 dry-run 模式 |
 | `scripts/check-main-package-size.ts` | 主包体积检查脚本，支持自检与 JSON 输出 |
+| `scripts/verify-qrcode.ts` | 二维码 PNG 回读校验器：从像素还原矩阵、校验格式信息与 Reed-Solomon、解回原文 |
 | `scripts/build-npm.ts` | 构建小程序主包到 `dist/` |
 | `scripts/run-pipeline.ts` | 本地按 CI 顺序跑完整流水线 |
 | `.github/workflows/mini-ci.yml` | GitHub Actions 流水线配置 |
@@ -76,6 +77,37 @@ npm run check:size
 node scripts/check-main-package-size.ts --dir <目录>
 node scripts/check-main-package-size.ts --limit <字节>
 node scripts/check-main-package-size.ts --json
+```
+
+## 二维码回读校验
+
+`preview` 产出的 PNG 不是只写了个文件头。仓库自带一个完全独立的回读校验器，把 PNG 从磁盘读回来再解一遍：
+
+```bash
+node scripts/verify-qrcode.ts --file dist/preview-qrcode.png --expect "https://example.com/miniprogram/preview?version=1.0.0"
+```
+
+它依次做这些事：
+
+1. 解析 PNG 的 chunk 与 IDAT，还原像素阵列
+2. 按暗像素外接框推断模块边长与版本号，逐模块中心采样回 0/1 矩阵
+3. 校验三个定位图案与横纵定时图形
+4. 解出两份格式信息（纠错等级与掩码编号），要求两份一致
+5. 按标准之字形路径读码字并去掩码
+6. 对每个纠错块做 Reed-Solomon 余式校验，要求全零
+7. 解析字节模式头部，取出原始文本并与 `--expect` 比对
+
+预期输出：
+
+```text
+二维码回读校验
+  版本      : 6（41x41 模块，模块边长 10px）
+  纠错等级  : H
+  掩码      : 4
+  功能图形  : OK
+  RS 校验   : OK（所有块的纠错码字与数据自洽）
+  解出内容  : https://example.com/miniprogram/preview?version=1.0.0
+  RESULT: PASS
 ```
 
 ## 命令行用法

@@ -32,7 +32,7 @@ function gfMul(a: number, b: number): number {
 }
 
 /* ---------- 结构表（ISO/IEC 18004） ---------- */
-type EcLevel = 'L' | 'M' | 'Q' | 'H';
+export type EcLevel = 'L' | 'M' | 'Q' | 'H';
 
 interface BlockGroup {
   count: number;
@@ -64,6 +64,21 @@ const ALIGNMENT_POSITIONS: Record<number, number[]> = {
 };
 
 const EC_LEVEL_BITS: Record<EcLevel, number> = { L: 1, M: 0, Q: 3, H: 2 };
+
+/** 反向查表：格式信息里的 2 位纠错等级编码 -> 等级字母。 */
+export const EC_LEVEL_FROM_BITS: Record<number, EcLevel> = { 1: 'L', 0: 'M', 3: 'Q', 2: 'H' };
+
+/** 读取某一版本与纠错级别的分块结构，供校验工具复用。 */
+export function getStructure(version: number, ecLevel: EcLevel): StructureSpec {
+  const spec = STRUCTURE[version]?.[ecLevel];
+  if (!spec) throw new Error('不支持的版本与纠错等级组合: ' + version + '/' + ecLevel);
+  return spec;
+}
+
+/** 读取某一版本的对齐图案坐标。 */
+export function getAlignmentPositions(version: number): number[] {
+  return ALIGNMENT_POSITIONS[version] ?? [];
+}
 
 /** 二维码生成结果。 */
 export interface QrCodeInfo {
@@ -103,11 +118,26 @@ export function byteCapacity(version: number, ecLevel: EcLevel): number {
   return totalDataCodewords(version, ecLevel) - headerBytes;
 }
 
+/** 支持的最大版本号（受结构表与对齐图案表约束）。 */
+export const MAX_VERSION = 10;
+
 function chooseVersion(byteLen: number, ecLevel: EcLevel): number {
-  for (let version = 1; version <= 10; version += 1) {
+  for (let version = 1; version <= MAX_VERSION; version += 1) {
     if (byteLen <= byteCapacity(version, ecLevel)) return version;
   }
-  throw new Error('二维码内容超出当前实现支持的长度上限（10 号版本字节模式以内）');
+  throw new Error('二维码内容超出当前实现支持的长度上限（' + MAX_VERSION + ' 号版本字节模式以内）');
+}
+
+/**
+ * 在给定内容长度下挑选仍能容纳的最强纠错等级。
+ * 顺序 H → Q → M → L，都放不下时返回 null。
+ */
+export function pickEcLevel(byteLen: number): EcLevel | null {
+  const order: EcLevel[] = ['H', 'Q', 'M', 'L'];
+  for (const level of order) {
+    if (byteLen <= byteCapacity(MAX_VERSION, level)) return level;
+  }
+  return null;
 }
 
 /* ---------- 数据码字 ---------- */
@@ -264,8 +294,8 @@ function buildMatrix(version: number, ecLevel: EcLevel, codewords: number[]): Bu
     matrix[size - 1 - i]![8] = 0;
     mark(size - 1 - i, 8);
   }
-  matrix[8]![size - 8] = 1;
-  mark(8, size - 8);
+  matrix[size - 8]![8] = 1;
+  mark(size - 8, 8);
 
   // 版本信息（版本 7 及以上）
   if (version >= 7) {
@@ -332,11 +362,11 @@ function writeFormatInfo(matrix: number[][], size: number, ecLevel: EcLevel, mas
   matrix[8]![8] = bitAt(7);
   matrix[8]![7] = bitAt(8);
   for (let i = 9; i < 15; i += 1) matrix[8]![14 - i] = bitAt(i);
-  // 第二份：绕左下角对称放置。
-  for (let i = 0; i < 8; i += 1) matrix[8]![size - 1 - i] = bitAt(i);
-  for (let i = 8; i < 15; i += 1) matrix[size - 15 + i]![8] = bitAt(i);
-  // 固定黑模块。
-  matrix[8]![size - 8] = 1;
+  // 第二份：第 8 列下方 7 位，第 8 行右侧 8 位（ISO/IEC 18004 图 25）。
+  for (let i = 0; i < 7; i += 1) matrix[size - 1 - i]![8] = bitAt(i);
+  for (let i = 7; i < 15; i += 1) matrix[8]![size - 15 + i] = bitAt(i);
+  // 固定黑模块位于 (size-8, 8)，不属于格式信息。
+  matrix[size - 8]![8] = 1;
 }
 
 function writeVersionInfo(matrix: number[][], size: number, version: number): void {
@@ -455,8 +485,18 @@ export function matrixToPng(matrix: number[][], scale = 6, quietZone = 4): Buffe
  */
 export function writeQrCodePng(text: string, outPath: string, options?: QrCodeOptions): QrCodeInfo {
   const opts = options ?? {};
-  const ecLevel: EcLevel = opts.ecLevel ?? 'M';
   const bytes = toUtf8Bytes(text);
+  // 未显式指定纠错等级时，自动挑选仍能容纳内容的最强等级。
+  let ecLevel: EcLevel | undefined = opts.ecLevel;
+  if (!ecLevel) {
+    ecLevel = pickEcLevel(bytes.length) ?? undefined;
+    if (!ecLevel) {
+      throw new Error(
+        '二维码内容过长: ' + bytes.length + ' 字节，' +
+        MAX_VERSION + ' 号版本 L 级上限为 ' + byteCapacity(MAX_VERSION, 'L') + ' 字节'
+      );
+    }
+  }
   const version = chooseVersion(bytes.length, ecLevel);
   const dataCodewords = buildDataCodewords(bytes, version, ecLevel);
   const codewords = interleaveCodewords(dataCodewords, version, ecLevel);
