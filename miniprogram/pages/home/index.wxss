@@ -1,0 +1,19 @@
+.container {
+  padding: 16rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.name {
+  display: block;
+  font-size: 28rpx;
+}
+
+.level {
+  display: block;
+  color: #8a9099;
+  font-size: 24rpx;
+}

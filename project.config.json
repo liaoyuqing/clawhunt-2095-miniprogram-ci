@@ -1,0 +1,14 @@
+{
+  "description": "会员空间小程序 CI 流水线演示工程",
+  "projectname": "clawhunt-2095-miniprogram-ci",
+  "appid": "touristappid",
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "libVersion": "3.5.5",
+  "setting": {
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": false
+  }
+}

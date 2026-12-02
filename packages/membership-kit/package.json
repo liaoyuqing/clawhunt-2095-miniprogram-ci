@@ -1,0 +1,7 @@
+{
+  "name": "@membership/kit",
+  "version": "1.0.0",
+  "description": "会员空间演示用的本地工具包，只含虚构数据生成逻辑",
+  "main": "src/index.js",
+  "license": "MIT"
+}

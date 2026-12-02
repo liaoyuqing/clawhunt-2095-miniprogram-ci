@@ -1,0 +1,10 @@
+page {
+  background-color: #f5f6f7;
+  font-family: -apple-system, sans-serif;
+}
+.card {
+  background-color: #ffffff;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin: 24rpx;
+}

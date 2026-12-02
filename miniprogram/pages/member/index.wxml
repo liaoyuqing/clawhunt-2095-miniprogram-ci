@@ -1,0 +1,6 @@
+<view class="container">
+  <view class="card" wx:for="{{cards}}" wx:key="id">
+    <text class="name">{{item.name}}</text>
+    <text class="level">{{item.level}}</text>
+  </view>
+</view>

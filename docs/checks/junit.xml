@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="parseArgs 解析命令与开关" time="0.005378" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="parseArgs 无参数时命令为空" time="0.000823" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="readReleaseMetadata 读出版本号与版本描述" time="0.607561" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="版本号与 package.json 的 version 一致" time="0.402772" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="仓库内不存在私钥文件" time="0.006800" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="readProjectConfig 读取小程序项目配置" time="0.001489" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="uploadVersion 默认 dry-run 不读取任何凭据" time="0.001466" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="generatePreviewQrCode dry-run 产出大于 1KB 的 PNG" time="0.047236" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="readPackageVersion 读取 package.json 的 version" time="0.009553" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="readPackageVersion 拒绝缺少 version 的 package.json" time="0.010440" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="readPackageVersion 拒绝非法 semver" time="0.008100" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="readPackageVersion 读取仓库自身版本号" time="0.003104" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="readLatestCommitMessage 返回字符串" time="0.553036" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="resolveVersionDescription 取提交说明首行" time="0.000490" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="resolveVersionDescription 提交说明为空时回落到版本号" time="0.000232" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="readUploadEnv 在两个环境变量齐备时返回 appid 与私钥路径" time="0.003382" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="readUploadEnv 缺失环境变量时报错且只提变量名" time="0.000662" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="readUploadEnv 私钥文件不存在时报错且不回显路径内容" time="0.000791" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="describeEnvPresence 只输出变量名与存在状态" time="0.000337" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="PNG 文件头合法" time="0.034682" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
+	<testcase name="生成的 PNG 文件大于 1KB" time="0.036775" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
+	<testcase name="版本随内容长度增长" time="0.071235" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
+	<testcase name="toUtf8Bytes 返回 UTF-8 字节数组" time="0.000534" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
+	<testcase name="byteCapacity 随版本单调不减" time="0.000580" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
+	<testcase name="内容超出支持上限时报错" time="0.005193" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
+	<testcase name="阈值常量等于 1.8MB 向下取整的字节数" time="0.004992" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="恰好等于阈值时通过" time="0.011278" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="比阈值多 1 字节时失败" time="0.009507" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="目录聚合排行按字节数降序" time="0.013210" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="aggregateByDirectory 计算占比" time="0.000862" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="collectFiles 跳过 node_modules 目录" time="0.010044" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="目录不存在时不抛异常且统计为 0" time="0.000993" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="formatBytes 输出可读体积" time="0.000397" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="parseArgs 解析命令行选项" time="0.000536" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="printRanking 输出目录排行表" time="0.006771" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="runSelfcheck 验证恰好阈值通过与加 1 字节失败" time="0.019268" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<!-- tests 36 -->
+	<!-- suites 0 -->
+	<!-- pass 36 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 2350.2164 -->
+</testsuites>

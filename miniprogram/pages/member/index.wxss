@@ -1,0 +1,21 @@
+.container {
+  padding: 16rpx;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.name {
+  display: block;
+  font-size: 28rpx;
+}
+
+.level {
+  display: block;
+  color: #8a9099;
+  font-size: 24rpx;
+}

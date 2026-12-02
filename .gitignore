@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+miniprogram/miniprogram_npm/
+*.log
+!docs/checks/*.log
+
+# 私钥与本地凭据一律不入库
+*.key
+*.pem
+*.p12
+private.*
+secrets/
+.env
+.env.*
+!.env.example

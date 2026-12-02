@@ -1,0 +1,93 @@
+# 小程序 CI 流水线（miniprogram-ci preview / upload）
+#
+# 触发条件：
+#   - main 分支 push：执行 lint、typecheck、test、构建 npm、主包体积检查、preview
+#   - main 分支打 tag：额外执行 upload
+#
+# 上传凭据只从仓库 Secret 注入，仓库内不存放任何私钥文件。
+name: mini-ci
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mini-ci:
+    runs-on: ubuntu-latest
+    env:
+      # 小程序 appid 由仓库 Secret 注入，仓库内不写死真实值。
+      MINI_APPID: ${{ secrets.MINI_APPID }}
+      # 上传私钥文件路径，由后续步骤从 Secret 写到临时文件后再指向它。
+      MINI_CI_PRIVATE_KEY_PATH: ${{ runner.temp }}/private.key
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: lint
+        run: npm run lint
+
+      - name: typecheck
+        run: npm run typecheck
+
+      - name: test
+        run: npm run test
+
+      - name: build npm
+        run: npm run build:npm
+
+      - name: check main package size
+        run: npm run check:size
+
+      - name: preview
+        run: npm run preview
+
+      - name: upload
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          MINI_CI_PRIVATE_KEY_CONTENT: ${{ secrets.MINI_CI_PRIVATE_KEY }}
+        run: |
+          # 私钥内容只从 Secret 读取，写到 runner 临时目录，不进仓库也不进日志。
+          if [ -z "$MINI_CI_PRIVATE_KEY_CONTENT" ]; then
+            echo "缺少 Secret: MINI_CI_PRIVATE_KEY，tag 发布中止。"
+            exit 1
+          fi
+          printf '%s' "$MINI_CI_PRIVATE_KEY_CONTENT" > "$MINI_CI_PRIVATE_KEY_PATH"
+          chmod 600 "$MINI_CI_PRIVATE_KEY_PATH"
+          npm run upload -- --real
+
+      - name: upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-test-report
+          path: docs/checks/junit.xml
+          if-no-files-found: error
+
+      - name: upload preview qrcode
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-qrcode
+          path: dist/preview-qrcode.png
+          if-no-files-found: error
