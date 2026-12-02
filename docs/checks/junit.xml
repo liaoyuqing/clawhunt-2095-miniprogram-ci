@@ -1,52 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testcase name="parseArgs 解析命令与开关" time="0.001505" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
-	<testcase name="parseArgs 无参数时命令为空" time="0.000249" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
-	<testcase name="readReleaseMetadata 读出版本号与版本描述" time="0.189695" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
-	<testcase name="版本号与 package.json 的 version 一致" time="0.171112" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
-	<testcase name="仓库内不存在私钥文件" time="0.004436" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
-	<testcase name="readProjectConfig 读取小程序项目配置" time="0.000560" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
-	<testcase name="uploadVersion 默认 dry-run 不读取任何凭据" time="0.000884" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
-	<testcase name="generatePreviewQrCode dry-run 产出大于 1KB 的 PNG" time="0.035647" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
-	<testcase name="readPackageVersion 读取 package.json 的 version" time="0.006564" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
-	<testcase name="readPackageVersion 拒绝缺少 version 的 package.json" time="0.004446" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
-	<testcase name="readPackageVersion 拒绝非法 semver" time="0.004905" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
-	<testcase name="readPackageVersion 读取仓库自身版本号" time="0.000964" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
-	<testcase name="readLatestCommitMessage 返回字符串" time="0.172476" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
-	<testcase name="resolveVersionDescription 取提交说明首行" time="0.000534" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
-	<testcase name="resolveVersionDescription 提交说明为空时回落到版本号" time="0.000317" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
-	<testcase name="readUploadEnv 在两个环境变量齐备时返回 appid 与私钥路径" time="0.003606" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
-	<testcase name="readUploadEnv 缺失环境变量时报错且只提变量名" time="0.000679" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
-	<testcase name="readUploadEnv 私钥文件不存在时报错且不回显路径内容" time="0.000690" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
-	<testcase name="describeEnvPresence 只输出变量名与存在状态" time="0.000260" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
-	<testcase name="流水线按需求顺序声明七个步骤" time="0.001416" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\pipeline.test.ts"/>
-	<testcase name="体积检查步骤在预览步骤之前" time="0.000217" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\pipeline.test.ts"/>
-	<testcase name="每一步都是致命步骤，失败即终止" time="0.000173" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\pipeline.test.ts"/>
-	<testcase name="PNG 文件头合法" time="0.023298" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
-	<testcase name="生成的 PNG 文件大于 1KB" time="0.026851" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
-	<testcase name="版本随内容长度增长" time="0.037756" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
-	<testcase name="toUtf8Bytes 返回 UTF-8 字节数组" time="0.000361" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
-	<testcase name="byteCapacity 随版本单调不减" time="0.000328" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
-	<testcase name="内容超出支持上限时报错" time="0.002418" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
-	<testcase name="阈值常量等于 1.8MB 向下取整的字节数" time="0.003685" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
-	<testcase name="恰好等于阈值时通过" time="0.007194" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
-	<testcase name="比阈值多 1 字节时失败" time="0.008690" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
-	<testcase name="目录聚合排行按字节数降序" time="0.008762" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
-	<testcase name="aggregateByDirectory 计算占比" time="0.000311" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
-	<testcase name="collectFiles 跳过 node_modules 目录" time="0.005007" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
-	<testcase name="目录不存在时不抛异常且统计为 0" time="0.000490" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
-	<testcase name="formatBytes 输出可读体积" time="0.000218" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
-	<testcase name="parseArgs 解析命令行选项" time="0.000393" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
-	<testcase name="printRanking 输出目录排行表" time="0.004382" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
-	<testcase name="runSelfcheck 验证恰好阈值通过与加 1 字节失败" time="0.013058" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
-	<testcase name="PNG 解码回像素矩阵" time="0.047611" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
-	<testcase name="从像素还原的矩阵通过了定位图案与定时图形检查" time="0.041542" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
-	<testcase name="回读内容与写入内容一致" time="0.053718" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
-	<testcase name="两份格式信息一致" time="0.026315" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
-	<testcase name="功能模块占用图覆盖全部定位图案区域" time="0.001104" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
-	<testcase name="每个块的 Reed-Solomon 校验余式为零" time="0.024000" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
-	<testcase name="RS 校验能识别被篡改的块" time="0.023241" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
-	<testcase name="反交错后能解析出原始载荷" time="0.028325" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
+	<testcase name="parseArgs 解析命令与开关" time="0.003399" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="parseArgs 无参数时命令为空" time="0.000542" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="readReleaseMetadata 读出版本号与版本描述" time="0.822242" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="版本号与 package.json 的 version 一致" time="0.783192" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="仓库内不存在私钥文件" time="0.017643" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="readProjectConfig 读取小程序项目配置" time="0.001810" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="uploadVersion 默认 dry-run 不读取任何凭据" time="0.002791" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="generatePreviewQrCode dry-run 产出大于 1KB 的 PNG" time="0.114838" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\ci-cli.test.ts"/>
+	<testcase name="readPackageVersion 读取 package.json 的 version" time="0.014580" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="readPackageVersion 拒绝缺少 version 的 package.json" time="0.008263" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="readPackageVersion 拒绝非法 semver" time="0.007692" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="readPackageVersion 读取仓库自身版本号" time="0.002098" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="readLatestCommitMessage 返回字符串" time="0.933930" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="resolveVersionDescription 取提交说明首行" time="0.001069" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="resolveVersionDescription 提交说明为空时回落到版本号" time="0.001160" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="readUploadEnv 在两个环境变量齐备时返回 appid 与私钥路径" time="0.008610" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="readUploadEnv 缺失环境变量时报错且只提变量名" time="0.001770" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="readUploadEnv 私钥文件不存在时报错且不回显路径内容" time="0.001338" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="describeEnvPresence 只输出变量名与存在状态" time="0.000781" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\config.test.ts"/>
+	<testcase name="流水线按需求顺序声明七个步骤" time="0.005863" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\pipeline.test.ts"/>
+	<testcase name="体积检查步骤在预览步骤之前" time="0.001362" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\pipeline.test.ts"/>
+	<testcase name="每一步都是致命步骤，失败即终止" time="0.000909" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\pipeline.test.ts"/>
+	<testcase name="PNG 文件头合法" time="0.055679" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
+	<testcase name="生成的 PNG 文件大于 1KB" time="0.071487" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
+	<testcase name="版本随内容长度增长" time="0.109761" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
+	<testcase name="toUtf8Bytes 返回 UTF-8 字节数组" time="0.000851" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
+	<testcase name="byteCapacity 随版本单调不减" time="0.000825" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
+	<testcase name="内容超出支持上限时报错" time="0.005026" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\qrcode.test.ts"/>
+	<testcase name="阈值常量等于 1.8MB 向下取整的字节数" time="0.004871" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="恰好等于阈值时通过" time="0.017729" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="比阈值多 1 字节时失败" time="0.013939" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="目录聚合排行按字节数降序" time="0.020252" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="aggregateByDirectory 计算占比" time="0.000954" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="collectFiles 跳过 node_modules 目录" time="0.019946" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="目录不存在时不抛异常且统计为 0" time="0.000977" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="formatBytes 输出可读体积" time="0.000520" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="parseArgs 解析命令行选项" time="0.001775" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="printRanking 输出目录排行表" time="0.019731" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="runSelfcheck 验证恰好阈值通过与加 1 字节失败" time="0.047359" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\size.test.ts"/>
+	<testcase name="PNG 解码回像素矩阵" time="0.041861" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
+	<testcase name="从像素还原的矩阵通过了定位图案与定时图形检查" time="0.036932" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
+	<testcase name="回读内容与写入内容一致" time="0.051505" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
+	<testcase name="两份格式信息一致" time="0.020986" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
+	<testcase name="功能模块占用图覆盖全部定位图案区域" time="0.000825" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
+	<testcase name="每个块的 Reed-Solomon 校验余式为零" time="0.018333" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
+	<testcase name="RS 校验能识别被篡改的块" time="0.017345" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
+	<testcase name="反交错后能解析出原始载荷" time="0.019695" classname="test" file="E:\AI接单\Clawhunt\delivery\work\2095\repo\test\verify-qrcode.test.ts"/>
 	<!-- tests 47 -->
 	<!-- suites 0 -->
 	<!-- pass 47 -->
@@ -54,5 +54,5 @@
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 1977.2321 -->
+	<!-- duration_ms 3351.4745 -->
 </testsuites>

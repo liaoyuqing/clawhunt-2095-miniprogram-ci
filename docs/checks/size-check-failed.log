@@ -1,6 +1,6 @@
 # 主包体积超限的可复现验证日志（由脚本直接写盘，未手工编辑）
 # 命令: node scripts/reproduce-size-failure.ts --log docs/checks/size-check-failed.log
-# 生成时间(本地): 2026-12-02T03:19:24.818Z
+# 生成时间(本地): 2026-12-02T04:12:53.211Z
 # Node: v26.13.1
 
 ## 第一步：构建干净的主包

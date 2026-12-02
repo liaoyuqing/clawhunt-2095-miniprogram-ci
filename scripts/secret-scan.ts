@@ -117,6 +117,10 @@ function main(): void {
   write('');
 
   let ok = true;
+  let trackedKeyFiles = 0;
+  let secretStringHits = 0;
+  let hardcodedPathHits = 0;
+  let gitignoreRuleCount = 0;
 
   /* ---- 检查一：git 跟踪的私钥类文件 ---- */
   write('## 检查一：git 跟踪的文件里有没有私钥类文件');
@@ -128,6 +132,7 @@ function main(): void {
   write('匹配 *.key / private.* / *.pem / *.p12 的文件数: ' + keyHits.length);
   for (const hit of keyHits) write('  ' + hit);
   write('结论: ' + (keyHits.length === 0 ? '无命中' : '有命中'));
+  trackedKeyFiles = keyHits.length;
   if (keyHits.length > 0) ok = false;
   write('');
 
@@ -154,6 +159,7 @@ function main(): void {
   write('私钥块标记命中数: ' + contentHits.length);
   for (const hit of contentHits) write('  ' + hit.file + ' -> ' + hit.marker);
   write('结论: ' + (contentHits.length === 0 ? '无命中' : '有命中'));
+  secretStringHits = contentHits.length;
   if (contentHits.length > 0) ok = false;
   write('');
 
@@ -161,14 +167,24 @@ function main(): void {
   write('## 检查三：.gitignore 是否覆盖私钥规则');
   const ignorePath = path.join(REPO_ROOT, '.gitignore');
   const ignore = fs.existsSync(ignorePath) ? fs.readFileSync(ignorePath, 'utf8') : '';
+  const ignoreLines = ignore.split(/\r?\n/).map((line) => line.trim());
+  /** 平台原文只强制前两条，后两条是本仓库额外加的私钥扩展名。 */
   const requiredRules = ['*.key', 'private.*'];
+  const extraRules = ['*.pem', '*.p12'];
   for (const rule of requiredRules) {
-    const present = ignore.split(/\r?\n/).some((line) => line.trim() === rule);
-    write('规则 ' + rule + ' 存在: ' + present);
+    const present = ignoreLines.includes(rule);
+    write('规则 ' + rule + ' 存在: ' + present + '（平台要求）');
+    if (present) gitignoreRuleCount += 1;
     if (!present) ok = false;
   }
-  write('附加规则 *.pem / *.p12 / secrets/ 存在: ' +
-    ['*.pem', '*.p12', 'secrets/'].every((rule) => ignore.split(/\r?\n/).some((line) => line.trim() === rule)));
+  for (const rule of extraRules) {
+    const present = ignoreLines.includes(rule);
+    write('规则 ' + rule + ' 存在: ' + present + '（本仓库额外覆盖）');
+    if (present) gitignoreRuleCount += 1;
+  }
+  const secretsDir = ignoreLines.includes('secrets/');
+  write('目录规则 secrets/ 存在: ' + secretsDir + '（本仓库额外覆盖）');
+  write('私钥类规则合计: ' + gitignoreRuleCount + ' 条');
   write('');
 
   /* ---- 检查四：代码里私钥只来自环境变量 ---- */
@@ -191,6 +207,7 @@ function main(): void {
   for (const ref of envRefs) write('  ' + ref);
   write('硬编码私钥路径或内联私钥的文件数: ' + hardcodedKeyPaths.length);
   for (const hit of hardcodedKeyPaths) write('  ' + hit);
+  hardcodedPathHits = hardcodedKeyPaths.length;
   if (hardcodedKeyPaths.length > 0) ok = false;
   write('');
 
@@ -238,6 +255,13 @@ function main(): void {
   write('');
 
   write('## 汇总');
+  write('机器可读摘要（便于脚本判据直接匹配）:');
+  write('summary tracked_key_files=' + trackedKeyFiles +
+    ' secret_string_hits=' + secretStringHits +
+    ' hardcoded_path_hits=' + hardcodedPathHits +
+    ' gitignore_rules=' + gitignoreRuleCount +
+    ' env_names_only=' + (hardcodedPathHits === 0) +
+    ' no_leak_history=' + (historyLeaks.length === 0));
   write('RESULT: ' + (ok ? 'PASS' : 'FAIL'));
   write('说明: 私钥与 appid 只通过环境变量 MINI_CI_PRIVATE_KEY_PATH 与 MINI_APPID 注入；');
   write('      仓库内没有任何私钥文件，也没有内联私钥或硬编码路径。');
