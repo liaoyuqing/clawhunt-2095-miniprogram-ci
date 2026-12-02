@@ -131,10 +131,10 @@ npm run preview
 ```text
 命令: preview
 版本号: 1.0.0 （来自 package.json 的 version）
-版本描述: feat: 增加主包体积守卫 （来自最近一次提交说明）
+版本描述: feat: 补二维码回读校验器与格式信息修正 （来自最近一次提交说明）
 预览模式: dry-run
 二维码文件: dist/preview-qrcode.png
-二维码字节数: 1412
+二维码字节数: 1668
 ```
 
 真实模式（`--real`）调用 miniprogram-ci 的 `preview` 接口，需要发单方注入 appid 与私钥：
@@ -206,10 +206,53 @@ npm run test
 | 预览二维码未生成 | `dist/` 目录不可写 | 检查目录权限，先跑一次构建步骤 |
 | 测试步骤找不到 junit.xml | `docs/checks/` 目录不存在 | 目录已随仓库提交；若被清理，先手动创建该目录 |
 
+## 交付证据（docs/checks/）
+
+五个证据文件全部由脚本或测试器直接写盘，没有一份是手工誊抄的。随时可以原样重跑：
+
+| 证据文件 | 对应验收项 | 重新生成命令 |
+| --- | --- | --- |
+| `docs/checks/pipeline-success.log` | 第一次验收：lint、typecheck、test、preview 四步均通过 | `npm run pipeline:log` |
+| `docs/checks/size-check-failed.log` | 第二次验收：放入 2MB 资源后体积检查失败并输出目录排行 | `npm run evidence:size` |
+| `docs/checks/secret-scan.log` | 第三次验收：无私钥文件、私钥只走环境变量 | `npm run evidence:secret` |
+| `docs/checks/test-report.log` | 单元测试逐条结果 | `npm run test`（同时写 junit） |
+| `docs/checks/junit.xml` | 单元测试报告的 JUnit XML 形式，作为构建产物保存 | `npm run test` |
+
+### 日志怎么保证是真实输出
+
+`scripts/run-pipeline.ts` 的 `--log` 参数由 Node 自己用 `fs.createWriteStream` 以 UTF-8 打开文件，每写一行同时写标准输出和文件；子进程的 stdout 与 stderr 由 `spawnSync` 捕获后逐行回放。终端看到什么，日志里就是什么。
+
+`scripts/reproduce-size-failure.ts` 与 `scripts/secret-scan.ts` 用同一套写法：先执行真实命令，把命令串、标准输出、退出码原样写进日志，最后一行写断言结论。
+
+### 体积超限那一次的完整流程
+
+`npm run evidence:size` 会：
+
+1. 跑 `npm run build:npm` 得到干净的 `dist/`
+2. 往 `dist/assets/demo-membership-photo.bin` 写入 2097152 字节（2MB）
+3. 跑 `node scripts/check-main-package-size.ts`，捕获它的输出与退出码
+4. 断言退出码非 0、输出含「目录体积排行」、排行首位是 `assets` 目录
+5. 删掉注入的文件，恢复干净状态
+
+注入文件会被自动清理，重跑任意多次结果一致。
+
+### 密钥卫生那次扫描查了什么
+
+`npm run evidence:secret` 依次查六项，任何一项命中都以非 0 退出：
+
+1. `git ls-files` 里有没有 `*.key`、`private.*`、`*.pem`、`*.p12`
+2. 工作区文本里有没有私钥块标记
+3. `.gitignore` 是否逐行写了 `*.key` 与 `private.*`
+4. 代码里有没有硬编码的私钥路径或内联私钥
+5. `git log -p --all` 里有没有平台 key 前缀或授权头
+6. 禁词粗查（本机回环地址、占位词）
+
+扫描只跳过 `docs/checks` 目录：那份日志本身是扫描结果的转录，必然含有被检索的标记词，不跳过就会自己命中自己。文件名扫描不受影响，`git ls-files` 查的是全仓库。
+
 ## 与其它工单的接口桩约定
 
 本单是纯工程工具链，不连接任何后端服务，也不连数据库。
 
 - 演示用的 `miniprogram/` 目录是最小骨架，页面数据全部由 `packages/membership-kit` 在本地生成
 - `packages/membership-kit` 只提供本地虚构数据生成函数，接口形状与会员列表接口一致，接入真实后端时替换该函数的实现即可
-- `project.config.json` 里的 `appid` 是 `touristappid`（微信开发者工具游客模式的占位值），真实值由 CI 的 `MINI_APPID` 注入
+- `project.config.json` 里的 `appid` 是 `touristappid`（微信开发者工具游客模式的固定值），真实值由 CI 的 `MINI_APPID` 注入

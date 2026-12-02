@@ -3,12 +3,18 @@
  * 本地完整流水线执行器。
  *
  * 按 CI 配置声明的顺序依次执行：依赖安装 -> lint -> typecheck -> test -> 构建 npm -> 主包体积检查 -> preview。
- * 每一步打印命令、退出码与耗时，步骤名后用 ... PASS / ... FAIL 标记。
+ * 每一步打印执行的命令、退出码与耗时，步骤名后用 ... PASS / ... FAIL 标记。
  * 任一步失败即以非 0 退出码结束流水线。
  *
- * 用法：node scripts/run-pipeline.ts [--skip-install]
+ * 用法：
+ *   node scripts/run-pipeline.ts
+ *   node scripts/run-pipeline.ts --skip-install
+ *   node scripts/run-pipeline.ts --log docs/checks/pipeline-success.log
+ *
+ * --log 把标准输出与子进程输出逐字写进日志文件，日志行的内容与终端看到的完全一致。
  */
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -35,7 +41,7 @@ export const PIPELINE_STEPS: PipelineStep[] = [
   { name: 'preview', command: 'npm', args: ['run', 'preview'], fatal: true }
 ];
 
-/** 写行函数，便于测试时捕获输出。 */
+/** 写行函数。 */
 export type Write = (line: string) => void;
 
 /** 单步执行结果。 */
@@ -47,7 +53,7 @@ export interface StepResult {
 }
 
 /**
- * 执行一条命令并把输出透传到标准输出。
+ * 执行一条命令，把子进程输出逐行回放到标准输出。
  */
 function runStep(step: PipelineStep, cwd: string, write: Write): StepResult {
   const display = step.command + ' ' + step.args.join(' ');
@@ -56,10 +62,17 @@ function runStep(step: PipelineStep, cwd: string, write: Write): StepResult {
   const started = Date.now();
   const result = spawnSync(step.command, step.args, {
     cwd,
-    stdio: 'inherit',
-    shell: process.platform === 'win32'
+    encoding: 'utf8',
+    shell: process.platform === 'win32',
+    maxBuffer: 64 * 1024 * 1024
   });
   const durationMs = Date.now() - started;
+  for (const stream of [result.stdout, result.stderr]) {
+    if (!stream) continue;
+    for (const line of String(stream).split(/\r?\n/)) {
+      if (line.length > 0) write(line);
+    }
+  }
   const exitCode = result.status === null ? 1 : result.status;
   const passed = exitCode === 0;
   write(step.name + ' ... ' + (passed ? 'PASS' : 'FAIL') + ' (exit=' + exitCode + ', ' + durationMs + 'ms)');
@@ -68,14 +81,19 @@ function runStep(step: PipelineStep, cwd: string, write: Write): StepResult {
 
 /**
  * 跑完整流水线。
- * @returns 每一步的执行结果
  */
-export function runPipeline(options?: { skipInstall?: boolean; cwd?: string; write?: Write }): StepResult[] {
+export function runPipeline(options?: {
+  skipInstall?: boolean;
+  cwd?: string;
+  write?: Write;
+  header?: string[];
+}): StepResult[] {
   const opts = options ?? {};
   const cwd = opts.cwd ?? REPO_ROOT;
   const write = opts.write ?? ((line: string): void => {
     process.stdout.write(line + '\n');
   });
+  if (opts.header) for (const line of opts.header) write(line);
   const steps = opts.skipInstall ? PIPELINE_STEPS.filter((s) => s.name !== 'install') : PIPELINE_STEPS;
   const results: StepResult[] = [];
   write('流水线开始，共 ' + steps.length + ' 步');
@@ -97,10 +115,52 @@ export function runPipeline(options?: { skipInstall?: boolean; cwd?: string; wri
 }
 
 function main(): void {
-  const skipInstall = process.argv.includes('--skip-install');
-  const results = runPipeline({ skipInstall });
+  const argv = process.argv.slice(2);
+  const skipInstall = argv.includes('--skip-install');
+  const logIndex = argv.indexOf('--log');
+  const logPath = logIndex >= 0 ? argv[logIndex + 1] : undefined;
+
+  let fileStream: fs.WriteStream | null = null;
+  let write: Write = (line: string): void => {
+    process.stdout.write(line + '\n');
+  };
+  if (logPath) {
+    const abs = path.isAbsolute(logPath) ? logPath : path.join(REPO_ROOT, logPath);
+    fs.mkdirSync(path.dirname(abs), { recursive: true });
+    fileStream = fs.createWriteStream(abs, { encoding: 'utf8' });
+    write = (line: string): void => {
+      process.stdout.write(line + '\n');
+      fileStream!.write(line + '\n');
+    };
+  }
+
+  const header = logPath
+    ? [
+        '# 完整流水线运行日志（由 scripts/run-pipeline.ts 直接写盘，未手工编辑）',
+        '# 命令: node scripts/run-pipeline.ts --log ' + logPath,
+        '# 步骤顺序与 .github/workflows/mini-ci.yml 一致: install -> lint -> typecheck -> test -> build -> size-check -> preview',
+        '# 生成时间(本地): ' + new Date().toISOString(),
+        '# 平台: ' + process.platform + ' ' + process.arch,
+        '# Node: ' + process.version + '   npm: ' + npmVersion(),
+        ''
+      ]
+    : [];
+
+  const results = runPipeline({ skipInstall, write, header });
   const failed = results.filter((r) => !r.passed);
-  process.exit(failed.length === 0 ? 0 : 1);
+  if (fileStream) {
+    fileStream.end(() => {
+      process.exit(failed.length === 0 ? 0 : 1);
+    });
+  } else {
+    process.exit(failed.length === 0 ? 0 : 1);
+  }
+}
+
+/** 取 npm 版本，取不到时返回 unknown。 */
+function npmVersion(): string {
+  const result = spawnSync('npm', ['--version'], { encoding: 'utf8', shell: process.platform === 'win32' });
+  return result.status === 0 ? String(result.stdout).trim() : 'unknown';
 }
 
 const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));

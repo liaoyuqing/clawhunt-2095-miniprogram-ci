@@ -23,6 +23,15 @@ import {
 } from './lib/size.ts';
 import type { SizeCheckResult } from './lib/size.ts';
 
+/** 仓库根目录。 */
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+/** 把绝对路径显示成仓库相对路径，避免日志泄露本机目录结构。 */
+function displayPath(target: string): string {
+  const rel = path.relative(REPO_ROOT, target);
+  return (rel.length === 0 ? '.' : rel).split(path.sep).join('/');
+}
+
 /** 写行函数，便于测试时捕获输出。 */
 export type Write = (line: string) => void;
 
@@ -62,7 +71,7 @@ export function printRanking(result: SizeCheckResult, write?: Write): void {
   });
   out('');
   out('主包体积检查');
-  out('  目录      : ' + result.rootDir);
+  out('  目录      : ' + displayPath(result.rootDir));
   out('  总字节数  : ' + result.totalBytes + ' (' + formatBytes(result.totalBytes) + ')');
   out('  阈值      : ' + result.limitBytes + ' 字节 (' + MAIN_PACKAGE_LIMIT_LABEL + ')');
   out('  文件数    : ' + result.fileCount);
@@ -144,7 +153,7 @@ function main(): void {
     process.stdout.write(JSON.stringify(result, null, 2) + '\n');
   } else {
     if (!result.exists) {
-      process.stdout.write('主包目录不存在: ' + result.rootDir + '\n');
+      process.stdout.write('主包目录不存在: ' + displayPath(result.rootDir) + '\n');
       process.stdout.write('请先执行构建步骤生成主包。\n');
     }
     printRanking(result);

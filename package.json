@@ -19,7 +19,11 @@
     "upload": "node scripts/ci.ts upload",
     "version:info": "node scripts/ci.ts version",
     "pipeline": "node scripts/run-pipeline.ts",
-    "pipeline:no-install": "node scripts/run-pipeline.ts --skip-install"
+    "pipeline:no-install": "node scripts/run-pipeline.ts --skip-install",
+    "verify:qr": "node scripts/verify-qrcode.ts --file dist/preview-qrcode.png",
+    "evidence:size": "node scripts/reproduce-size-failure.ts --log docs/checks/size-check-failed.log",
+    "evidence:secret": "node scripts/secret-scan.ts --log docs/checks/secret-scan.log",
+    "pipeline:log": "node scripts/run-pipeline.ts --log docs/checks/pipeline-success.log"
   },
   "dependencies": {
     "miniprogram-ci": "2.1.31"

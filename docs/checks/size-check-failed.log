@@ -1,0 +1,54 @@
+# 主包体积超限的可复现验证日志（由脚本直接写盘，未手工编辑）
+# 命令: node scripts/reproduce-size-failure.ts --log docs/checks/size-check-failed.log
+# 生成时间(本地): 2026-12-02T03:19:24.818Z
+# Node: v26.13.1
+
+## 第一步：构建干净的主包
+$ npm run build:npm
+> clawhunt-2095-miniprogram-ci@1.0.0 build:npm
+> node scripts/build-npm.ts
+构建主包完成
+  输出目录: dist/
+  拷贝文件数: 11
+exit_code=0
+
+## 第二步：往主包目录放入 2MB 资源文件
+注入路径: dist/assets/demo-membership-photo.bin
+注入字节: 2097152 (2MB)
+实际落盘字节: 2097152
+
+## 第三步：跑主包体积检查
+$ node scripts/check-main-package-size.ts
+主包体积检查
+  目录      : dist
+  总字节数  : 2099632 (2.00 MB)
+  阈值      : 1887436 字节 (1.8MB)
+  文件数    : 13
+目录体积排行（按字节数降序）
+  序号  目录              文件数    字节数      占比
+     1  assets                 1     2097152   99.88%
+     2  pages                  8        1649    0.08%
+     3  (root)                 4         831    0.04%
+最大的文件（按字节数降序，最多 10 个）
+     2097152  assets/demo-membership-photo.bin
+         360  pages/home/index.js
+         280  app.json
+         277  app.js
+         263  pages/home/index.wxml
+         256  pages/member/index.wxss
+         238  pages/member/index.js
+         202  pages/home/index.wxss
+         186  pages/member/index.wxml
+         178  app.wxss
+FAIL: main package size 2.00 MB (2099632 bytes) exceeds limit 1.8MB (1887436 bytes)
+exit_code=1
+
+## 第四步：断言检查确实失败且输出了目录排行
+体积检查退出码非 0: true
+输出包含目录体积排行: true
+排行首位是 assets 目录: true
+RESULT: PASS
+
+## 第五步：清理注入的资源文件，恢复干净状态
+已删除: dist/assets/demo-membership-photo.bin
+文件仍存在: false
