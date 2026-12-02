@@ -1,29 +1,29 @@
 # 完整流水线运行日志（由 scripts/run-pipeline.ts 直接写盘，未手工编辑）
 # 命令: node scripts/run-pipeline.ts --log docs/checks/pipeline-success.log
 # 步骤顺序与 .github/workflows/mini-ci.yml 一致: install -> lint -> typecheck -> test -> build -> size-check -> preview
-# 生成时间(本地): 2026-12-02T04:09:33.201Z
+# 生成时间(本地): 2026-12-02T04:54:35.066Z
 # 平台: win32 x64
 # Node: v26.13.1   npm: 11.20.0
 
 流水线开始，共 7 步
 
 $ npm ci --no-audit --no-fund
-added 1126 packages in 2m
-npm warn deprecated readdir-scoped-modules@1.1.0: This functionality has been moved to @npmcli/fs
+added 1126 packages in 48s
 npm warn deprecated read-package-tree@5.2.1: The functionality that this package provided is now in @npmcli/arborist
+npm warn deprecated readdir-scoped-modules@1.1.0: This functionality has been moved to @npmcli/fs
 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
 npm warn deprecated debuglog@1.0.1: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
 npm warn deprecated phin@2.9.3: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
 npm warn deprecated lodash.template@3.6.2: This package is deprecated. Use https://socket.dev/npm/package/eta instead.
 npm warn deprecated babel-preset-es2015@6.24.1: 🙌  Thanks for using Babel: we recommend using babel-preset-env now: please read https://babeljs.io/env to update!
 npm warn deprecated @babel/plugin-proposal-unicode-property-regex@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-unicode-property-regex instead.
-npm warn deprecated @babel/plugin-proposal-numeric-separator@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-numeric-separator instead.
 npm warn deprecated @babel/plugin-proposal-private-methods@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-private-methods instead.
 npm warn deprecated @babel/plugin-proposal-optional-catch-binding@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-optional-catch-binding instead.
-npm warn deprecated @babel/plugin-proposal-json-strings@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-json-strings instead.
-npm warn deprecated @babel/plugin-proposal-export-namespace-from@7.18.9: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-export-namespace-from instead.
 npm warn deprecated @babel/plugin-proposal-dynamic-import@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-dynamic-import instead.
 npm warn deprecated @babel/plugin-proposal-nullish-coalescing-operator@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-nullish-coalescing-operator instead.
+npm warn deprecated @babel/plugin-proposal-numeric-separator@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-numeric-separator instead.
+npm warn deprecated @babel/plugin-proposal-export-namespace-from@7.18.9: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-export-namespace-from instead.
+npm warn deprecated @babel/plugin-proposal-json-strings@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-json-strings instead.
 npm warn deprecated @babel/plugin-proposal-class-properties@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-class-properties instead.
 npm warn deprecated @humanwhocodes/config-array@0.13.0: Use @eslint/config-array instead
 npm warn deprecated stable@0.1.8: Modern JS already guarantees Array#sort() is a stable sort, so this library is deprecated. See the compatibility table on MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#browser_compatibility
@@ -56,77 +56,90 @@ npm warn install-scripts   less@4.5.1 (postinstall: node scripts/postinstall.js)
 npm warn install-scripts   protobufjs@6.11.6 (postinstall: node scripts/postinstall)
 npm warn install-scripts
 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
-install ... PASS (exit=0, 95038ms)
+install ... PASS (exit=0, 48820ms)
 
 $ npm run lint
 > clawhunt-2095-miniprogram-ci@1.0.0 lint
 > eslint .
-lint ... PASS (exit=0, 8543ms)
+lint ... PASS (exit=0, 1928ms)
 
 $ npm run typecheck
 > clawhunt-2095-miniprogram-ci@1.0.0 typecheck
 > tsc --noEmit -p tsconfig.json
-typecheck ... PASS (exit=0, 4817ms)
+typecheck ... PASS (exit=0, 1547ms)
 
 $ npm run test
 > clawhunt-2095-miniprogram-ci@1.0.0 test
-> node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=docs/checks/junit.xml "test/**/*.test.ts"
-✔ parseArgs 解析命令与开关 (6.239ms)
-✔ parseArgs 无参数时命令为空 (1.0253ms)
-✔ readReleaseMetadata 读出版本号与版本描述 (817.6637ms)
-✔ 版本号与 package.json 的 version 一致 (2532.9173ms)
-✔ 仓库内不存在私钥文件 (7.4955ms)
-✔ readProjectConfig 读取小程序项目配置 (0.9538ms)
-✔ uploadVersion 默认 dry-run 不读取任何凭据 (0.9777ms)
-✔ generatePreviewQrCode dry-run 产出大于 1KB 的 PNG (49.5692ms)
-✔ readPackageVersion 读取 package.json 的 version (8.8244ms)
-✔ readPackageVersion 拒绝缺少 version 的 package.json (5.4687ms)
-✔ readPackageVersion 拒绝非法 semver (8.1291ms)
-✔ readPackageVersion 读取仓库自身版本号 (1.6803ms)
-✔ readLatestCommitMessage 返回字符串 (1294.5468ms)
-✔ resolveVersionDescription 取提交说明首行 (1.0501ms)
-✔ resolveVersionDescription 提交说明为空时回落到版本号 (0.6794ms)
-✔ readUploadEnv 在两个环境变量齐备时返回 appid 与私钥路径 (7.087ms)
-✔ readUploadEnv 缺失环境变量时报错且只提变量名 (1.4928ms)
-✔ readUploadEnv 私钥文件不存在时报错且不回显路径内容 (1.6778ms)
-✔ describeEnvPresence 只输出变量名与存在状态 (1.0432ms)
-✔ 流水线按需求顺序声明七个步骤 (2.0314ms)
-✔ 体积检查步骤在预览步骤之前 (0.324ms)
-✔ 每一步都是致命步骤，失败即终止 (0.2335ms)
-✔ PNG 文件头合法 (17.7653ms)
-✔ 生成的 PNG 文件大于 1KB (31.246ms)
-✔ 版本随内容长度增长 (35.0005ms)
-✔ toUtf8Bytes 返回 UTF-8 字节数组 (0.2467ms)
-✔ byteCapacity 随版本单调不减 (0.1897ms)
-✔ 内容超出支持上限时报错 (1.9574ms)
-✔ 阈值常量等于 1.8MB 向下取整的字节数 (11.6635ms)
-✔ 恰好等于阈值时通过 (42.4084ms)
-✔ 比阈值多 1 字节时失败 (31.5051ms)
-✔ 目录聚合排行按字节数降序 (101.8045ms)
-✔ aggregateByDirectory 计算占比 (3.4218ms)
-✔ collectFiles 跳过 node_modules 目录 (87.1737ms)
-✔ 目录不存在时不抛异常且统计为 0 (5.3573ms)
-✔ formatBytes 输出可读体积 (2.0613ms)
-✔ parseArgs 解析命令行选项 (3.5601ms)
-✔ printRanking 输出目录排行表 (30.5784ms)
-✔ runSelfcheck 验证恰好阈值通过与加 1 字节失败 (65.4544ms)
-✔ PNG 解码回像素矩阵 (19.8118ms)
-✔ 从像素还原的矩阵通过了定位图案与定时图形检查 (15.7754ms)
-✔ 回读内容与写入内容一致 (18.43ms)
-✔ 两份格式信息一致 (8.5162ms)
-✔ 功能模块占用图覆盖全部定位图案区域 (0.3151ms)
-✔ 每个块的 Reed-Solomon 校验余式为零 (8.6118ms)
-✔ RS 校验能识别被篡改的块 (8.7943ms)
-✔ 反交错后能解析出原始载荷 (10.9811ms)
-ℹ tests 47
+> node scripts/run-tests.ts
+✔ parseArgs 解析命令与开关 (1.0372ms)
+✔ parseArgs 无参数时命令为空 (0.1177ms)
+✔ readReleaseMetadata 读出版本号与版本描述 (83.498ms)
+✔ 版本号与 package.json 的 version 一致 (93.6112ms)
+✔ 仓库内不存在私钥文件 (4.3148ms)
+✔ readProjectConfig 读取小程序项目配置 (0.438ms)
+✔ uploadVersion 默认 dry-run 不读取任何凭据 (0.4272ms)
+✔ generatePreviewQrCode dry-run 产出大于 1KB 的 PNG (23.1993ms)
+✔ readPackageVersion 读取 package.json 的 version (2.303ms)
+✔ readPackageVersion 拒绝缺少 version 的 package.json (1.6407ms)
+✔ readPackageVersion 拒绝非法 semver (2.1121ms)
+✔ readPackageVersion 读取仓库自身版本号 (0.4394ms)
+✔ readLatestCommitMessage 返回字符串 (80.6119ms)
+✔ resolveVersionDescription 取提交说明首行 (0.2253ms)
+✔ resolveVersionDescription 提交说明为空时回落到版本号 (0.1098ms)
+✔ readUploadEnv 在两个环境变量齐备时返回 appid 与私钥路径 (1.4994ms)
+✔ readUploadEnv 缺失环境变量时报错且只提变量名 (0.294ms)
+✔ readUploadEnv 私钥文件不存在时报错且不回显路径内容 (0.267ms)
+✔ describeEnvPresence 只输出变量名与存在状态 (0.1224ms)
+✔ 仓库内的绝对路径被压成相对路径 (1.5889ms)
+✔ Linux 风格绝对路径同样被压成相对路径 (0.1553ms)
+✔ 不在仓库根之下时按 test 目录切分 (0.0984ms)
+✔ 改写 XML 里全部 file 属性 (0.6629ms)
+✔ 归一化结果不含禁留片段 (0.2156ms)
+✔ 检测函数能识别禁留片段 (0.1023ms)
+✔ normalizeReport 可直接改写临时报告 (2.0979ms)
+✔ 测试执行器导出了约定的报告路径与匹配模式 (0.1088ms)
+✔ 流水线按需求顺序声明七个步骤 (1.1209ms)
+✔ 体积检查步骤在预览步骤之前 (0.1795ms)
+✔ 每一步都是致命步骤，失败即终止 (0.1393ms)
+✔ PNG 文件头合法 (9.1577ms)
+✔ 生成的 PNG 文件大于 1KB (13.6202ms)
+✔ 版本随内容长度增长 (19.9422ms)
+✔ toUtf8Bytes 返回 UTF-8 字节数组 (0.1782ms)
+✔ byteCapacity 随版本单调不减 (0.1641ms)
+✔ 内容超出支持上限时报错 (1.1114ms)
+✔ 阈值常量等于 1.8MB 向下取整的字节数 (0.9309ms)
+✔ 恰好等于阈值时通过 (3.5133ms)
+✔ 比阈值多 1 字节时失败 (2.6192ms)
+✔ 目录聚合排行按字节数降序 (3.4791ms)
+✔ aggregateByDirectory 计算占比 (0.1467ms)
+✔ collectFiles 跳过 node_modules 目录 (2.4041ms)
+✔ 目录不存在时不抛异常且统计为 0 (0.2168ms)
+✔ formatBytes 输出可读体积 (0.1158ms)
+✔ parseArgs 解析命令行选项 (0.2154ms)
+✔ printRanking 输出目录排行表 (2.0902ms)
+✔ runSelfcheck 验证恰好阈值通过与加 1 字节失败 (5.351ms)
+✔ PNG 解码回像素矩阵 (11.1029ms)
+✔ 从像素还原的矩阵通过了定位图案与定时图形检查 (9.3618ms)
+✔ 回读内容与写入内容一致 (11.8467ms)
+✔ 两份格式信息一致 (5.0106ms)
+✔ 功能模块占用图覆盖全部定位图案区域 (0.2253ms)
+✔ 每个块的 Reed-Solomon 校验余式为零 (4.7417ms)
+✔ RS 校验能识别被篡改的块 (4.9075ms)
+✔ 反交错后能解析出原始载荷 (5.7807ms)
+ℹ tests 55
 ℹ suites 0
-ℹ pass 47
+ℹ pass 55
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 4692.778
-test ... PASS (exit=0, 8011ms)
+ℹ duration_ms 945.1561
+JUnit 路径归一化
+  文件      : docs/checks/junit.xml
+  改写条数  : 55
+  禁留片段  : 无命中
+  RESULT: PASS
+test ... PASS (exit=0, 2006ms)
 
 $ npm run build:npm
 > clawhunt-2095-miniprogram-ci@1.0.0 build:npm
@@ -134,52 +147,52 @@ $ npm run build:npm
 构建主包完成
   输出目录: dist/
   拷贝文件数: 11
-build ... PASS (exit=0, 4678ms)
+build ... PASS (exit=0, 834ms)
 
 $ npm run check:size
 > clawhunt-2095-miniprogram-ci@1.0.0 check:size
 > node scripts/check-main-package-size.ts
 主包体积检查
   目录      : dist
-  总字节数  : 2480 (2.4 KB)
+  总字节数  : 2483 (2.4 KB)
   阈值      : 1887436 字节 (1.8MB)
   文件数    : 12
 目录体积排行（按字节数降序）
   序号  目录              文件数    字节数      占比
-     1  pages                  8        1649   66.49%
-     2  (root)                 4         831   33.51%
+     1  pages                  8        1649   66.41%
+     2  (root)                 4         834   33.59%
 最大的文件（按字节数降序，最多 10 个）
-         360  pages/home/index.js
-         280  app.json
+         360  pages/landing/index.js
+         283  app.json
          277  app.js
-         263  pages/home/index.wxml
+         263  pages/landing/index.wxml
          256  pages/member/index.wxss
          238  pages/member/index.js
-         202  pages/home/index.wxss
+         202  pages/landing/index.wxss
          186  pages/member/index.wxml
          178  app.wxss
           96  build-manifest.json
-PASS: main package size 2.4 KB (2480 bytes) is within limit 1.8MB (1887436 bytes)
-size-check ... PASS (exit=0, 4717ms)
+PASS: main package size 2.4 KB (2483 bytes) is within limit 1.8MB (1887436 bytes)
+size-check ... PASS (exit=0, 814ms)
 
 $ npm run preview
 > clawhunt-2095-miniprogram-ci@1.0.0 preview
 > node scripts/ci.ts preview
 命令: preview
 版本号: 1.0.0 （来自 package.json 的 version）
-版本描述: feat: 密钥扫描输出机器可读摘要并按四条私钥规则计数 （来自最近一次提交说明）
+版本描述: fix: JUnit 报告改为仓库相对路径并调整小程序页面目录 （来自最近一次提交说明）
 预览模式: dry-run
 二维码文件: dist/preview-qrcode.png
 二维码字节数: 1668
 二维码内容: https://example.com/miniprogram/preview?version=1.0.0
 二维码规格: 版本 6，41x41 模块，纠错等级 H
-preview ... PASS (exit=0, 5332ms)
+preview ... PASS (exit=0, 843ms)
 
 流水线全部通过，步骤汇总：
-  install ... PASS (exit=0, 95038ms)
-  lint ... PASS (exit=0, 8543ms)
-  typecheck ... PASS (exit=0, 4817ms)
-  test ... PASS (exit=0, 8011ms)
-  build ... PASS (exit=0, 4678ms)
-  size-check ... PASS (exit=0, 4717ms)
-  preview ... PASS (exit=0, 5332ms)
+  install ... PASS (exit=0, 48820ms)
+  lint ... PASS (exit=0, 1928ms)
+  typecheck ... PASS (exit=0, 1547ms)
+  test ... PASS (exit=0, 2006ms)
+  build ... PASS (exit=0, 834ms)
+  size-check ... PASS (exit=0, 814ms)
+  preview ... PASS (exit=0, 843ms)

@@ -185,7 +185,11 @@ npm run pipeline
 npm run test
 ```
 
-测试用 Node 内置 test runner，JUnit XML 报告输出到 `docs/checks/junit.xml`，CI 里作为构建产物上传。覆盖范围：
+测试用 Node 内置 test runner，JUnit XML 报告输出到 `docs/checks/junit.xml`，CI 里作为构建产物上传。
+
+Node 内置的 junit reporter 会把 testcase 的 `file` 属性写成执行机的绝对路径。报告要公开保存，所以在写盘之后由 `scripts/run-tests.ts` 调 `scripts/normalize-junit.ts` 做一次归一化，把 `file` 改成仓库相对路径（例如 `test/ci-cli.test.ts`）。归一化脚本同时断言五类执行机痕迹零命中：盘符加反斜杠的路径前缀、本工作区的中文目录名、仓库名前缀、以及两种 Unix 家目录前缀。命中任何一类都以非 0 退出，报告不会被悄悄放行。
+
+测试覆盖范围：
 
 - 版本号解析（正常值、缺字段、非法 semver、仓库自身版本）
 - 版本描述解析（取提交说明首行、为空时回落到版本号）
@@ -248,6 +252,8 @@ npm run test
 6. 禁词粗查（本机回环地址、占位词）
 
 扫描只跳过 `docs/checks` 目录：那份日志本身是扫描结果的转录，必然含有被检索的标记词，不跳过就会自己命中自己。文件名扫描不受影响，`git ls-files` 查的是全仓库。
+
+历史那一步用的是 `git log -p --all`，口径是提交差异而不是每个提交的最终快照：某个提交里新增过含凭据的行，即便后面的提交又把它删掉，diff 里仍然留得下加号行，扫描照样能命中。这个口径比只看当前内容更严，代价是同一段内容可能被重复计数。
 
 ## 与其它工单的接口桩约定
 

@@ -1,6 +1,6 @@
 # 主包体积超限的可复现验证日志（由脚本直接写盘，未手工编辑）
 # 命令: node scripts/reproduce-size-failure.ts --log docs/checks/size-check-failed.log
-# 生成时间(本地): 2026-12-02T04:12:53.211Z
+# 生成时间(本地): 2026-12-02T04:55:42.966Z
 # Node: v26.13.1
 
 ## 第一步：构建干净的主包
@@ -21,26 +21,26 @@ exit_code=0
 $ node scripts/check-main-package-size.ts
 主包体积检查
   目录      : dist
-  总字节数  : 2099632 (2.00 MB)
+  总字节数  : 2099635 (2.00 MB)
   阈值      : 1887436 字节 (1.8MB)
   文件数    : 13
 目录体积排行（按字节数降序）
   序号  目录              文件数    字节数      占比
      1  assets                 1     2097152   99.88%
      2  pages                  8        1649    0.08%
-     3  (root)                 4         831    0.04%
+     3  (root)                 4         834    0.04%
 最大的文件（按字节数降序，最多 10 个）
      2097152  assets/demo-membership-photo.bin
-         360  pages/home/index.js
-         280  app.json
+         360  pages/landing/index.js
+         283  app.json
          277  app.js
-         263  pages/home/index.wxml
+         263  pages/landing/index.wxml
          256  pages/member/index.wxss
          238  pages/member/index.js
-         202  pages/home/index.wxss
+         202  pages/landing/index.wxss
          186  pages/member/index.wxml
          178  app.wxss
-FAIL: main package size 2.00 MB (2099632 bytes) exceeds limit 1.8MB (1887436 bytes)
+FAIL: main package size 2.00 MB (2099635 bytes) exceeds limit 1.8MB (1887436 bytes)
 exit_code=1
 
 ## 第四步：断言检查确实失败且输出了目录排行
